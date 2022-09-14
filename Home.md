@@ -50,9 +50,9 @@ dir(prawscripts)
 This will list the functions currently available to prawscripts. You could run these functions like you would for any other Python functions. For example: checkbanstatus(instance, username)
 
 Here are the list of functions (aside from getinstance) with their required inputs:
-* checkbanstatus(instance, username)
+* checkbanstatus(instance)
 * checkcrosspostperms(instance)
-* checkprivate(instance, sub_list)
+* checkprivate(instance)
 * getmodmailcount(instance)
 * removefromdeleted(instance, sub_name)
 * searchmessageinboxkeyword(instance, keyword)
@@ -61,13 +61,13 @@ Here are the list of functions (aside from getinstance) with their required inpu
 
 Except for removefromdeleted which runs as a command, the rest of the functions return either a list, multiple lists, or an object.
 
-* checkbanstatus(instance, username) => list
+* checkbanstatus(instance) => list
 * checkcrosspostperms(instance) => list
 * checkprivate(instance, sub_list) => list
 * getmodmailcount(instance) => list
 * removefromdeleted(instance, sub_name)
 * searchmessageinboxkeyword(instance, keyword) => list
-* searchnewestpost(instance, sub_name, num_post) => 2 lists
+* searchnewestpost(instance, sub_name, num_post) => list
 * widgetbuilder(instance, sub_name, widget_title, background_color, header_color, subList) => object
 
 To access these lists for viewing use variables and print them accordingly, example:
@@ -77,16 +77,8 @@ from prawscripts import checkbanstatus
 sub_list = checkbanstatus(reddit, "some_user123")<br>
 print(sub_list)
 
-To capture functions with multiple lists, use multiple variables:
-
-from prawscripts import searchnewestpost
-
-sub_list_copy, sub_list_orig = searchnewestpost(reddit, "Ask", 10)<br>
-print(sub_list_copy)<br>
-print(sub_list_orig)
-
 To see a detailed documentation of each function you could run:
 
 print(prawscripts.function.__doc__)
 
-Where you replace function with the actual function name.
+Where you replace function with the actual function name. This will also display the original script of which the function was written from.
