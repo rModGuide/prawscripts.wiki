@@ -7,10 +7,13 @@ To install prawscripts simply run:
 
 As it requires PRAW to run, it will also install PRAW as a dependency.
 
-As this time, there are only 9 working functions:
+As this time, there are only 12 working functions:
+* antibrigadingbanbot
 * checkbanstatus
 * checkcrosspostperms
 * checkprivate
+* checksharedsubs
+* checksubperms
 * getinstance
 * getmodmailcount
 * removefromdeleted
@@ -50,22 +53,25 @@ dir(prawscripts)
 This will list the functions currently available to prawscripts. You could run these functions like you would for any other Python functions. For example: checkbanstatus(instance, username)
 
 Here are the list of functions (aside from getinstance) with their required inputs:
+* antibridgebandbot(instance)
 * checkbanstatus(instance)
 * checkcrosspostperms(instance)
 * checkprivate(instance)
+* checksharedsubs(instance)
+* checksubperms(instance)
 * getmodmailcount(instance)
 * removefromdeleted(instance, sub_name)
 * searchmessageinboxkeyword(instance, keyword)
 * searchnewestpost(instance, sub_name, num_post)
 * widgetbuilder(instance, sub_name, widget_title, background_color, header_color, subList)
 
-Except for removefromdeleted which runs as a command, the rest of the functions return either a list, multiple lists, or an object.
-
+Except for removefromdeleted and antibrigadebanbot which are ran as commands, the rest of the functions return either a list or an object.
 * checkbanstatus(instance) => list
 * checkcrosspostperms(instance) => list
 * checkprivate(instance, sub_list) => list
+* checksharedsubs(instance) => list
+* checksubperms(instance) => list
 * getmodmailcount(instance) => list
-* removefromdeleted(instance, sub_name)
 * searchmessageinboxkeyword(instance, keyword) => list
 * searchnewestpost(instance, sub_name, num_post) => list
 * widgetbuilder(instance, sub_name, widget_title, background_color, header_color, subList) => object
